@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电商用户价值分层与流失预测分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFF1E5;color:#33302E;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6}
+.top-bar{height:4px;background:#0F5499;position:fixed;top:0;left:0;right:0;z-index:100}
+.container{max-width:1100px;margin:0 auto;padding:40px 48px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:700;color:#33302E;margin:24px 0 8px;line-height:1.25}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:700;color:#33302E;margin:48px 0 16px;padding-top:24px;border-top:1px solid #E0D3C3}
+h3{font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;color:#0F5499;margin:20px 0 10px}
+.subtitle{font-size:16px;color:#6B6B6B;margin-bottom:32px}
+.section-desc{font-size:14px;color:#6B6B6B;margin-bottom:20px;max-width:720px}
+.kpi-row{display:flex;gap:20px;margin:32px 0}
+.kpi-card{flex:1;background:#FFFFFF;padding:24px;border:1px solid #E0D3C3;text-align:center}
+.kpi-value{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:700;color:#0F5499}
+.kpi-label{font-size:13px;color:#6B6B6B;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+.kpi-sub{font-size:12px;color:#999;margin-top:2px}
+.chart-box{background:#FFFFFF;border:1px solid #E0D3C3;padding:24px;margin:20px 0}
+.chart-title{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;color:#33302E;margin-bottom:4px}
+.chart-subtitle{font-size:12px;color:#6B6B6B;margin-bottom:16px}
+.chart-inner{width:100%}
+.insight-box{background:#FFFFFF;border-left:4px solid #0F5499;padding:16px 20px;margin:20px 0;font-size:14px}
+.insight-box.warn{border-left-color:#CC0000}
+.insight-box.good{border-left-color:#09823A}
+.insight-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#0F5499;margin-bottom:4px}
+.insight-box.warn .insight-label{color:#CC0000}
+.insight-box.good .insight-label{color:#09823A}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0}
+th{background:#33302E;color:#FFFFFF;padding:10px 14px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:10px 14px;border-bottom:1px solid #E0D3C3}
+tr:nth-child(even) td{background:#FFFBF5}
+tr:hover td{background:#FFF5E8}
+.tag{display:inline-block;padding:2px 10px;border-radius:2px;font-size:11px;font-weight:700}
+.tag-red{background:#FDD;color:#CC0000}
+.tag-orange{background:#FEF3E0;color:#996600}
+.tag-green{background:#D4EDDA;color:#09823A}
+.tag-blue{background:#D6EAF8;color:#0F5499}
+.tag-gray{background:#EEE;color:#666}
+.section-divider{height:40px;border-bottom:1px solid #E0D3C3;margin-bottom:40px}
+.source-line{font-size:11px;color:#999;margin-top:6px}
+.footer-note{font-size:11px;color:#BBB;text-align:right;margin-top:60px;padding-top:20px;border-top:1px solid #E0D3C3}
+.strategy-grid{display:flex;gap:20px;margin:20px 0;flex-wrap:wrap}
+.strategy-card{flex:1;min-width:300px;background:#FFFFFF;border:1px solid #E0D3C3;padding:20px}
+.strategy-card h4{font-family:Georgia,serif;font-size:15px;margin-bottom:10px}
+.strategy-card ul{list-style:none;padding:0}
+.strategy-card li{font-size:13px;padding:6px 0;border-bottom:1px solid #F5EDE3}
+.strategy-card li:last-child{border-bottom:none}
+.priority{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px;margin-right:6px;color:#FFF}
+.p-p0{background:#CC0000}
+.p-p1{background:#E17055}
+.p-p2{background:#996600}
+.pdf-hint{position:fixed;bottom:2pt;right:12pt;font-size:6.5pt;color:#BBB;margin:0;letter-spacing:0.3pt}
+@media print{body{background:#FFFFFF}.top-bar{display:none}.container{padding:20px}.chart-box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="container">
+
+<h1>电商用户价值分层与流失预测分析报告</h1>
+<p class="subtitle">基于RFM-Cohort联合框架 &middot; 2021年度用户行为数据 &middot; 79,194名用户 &middot; 104,269笔订单</p>
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-value">¥1.04亿</div>
+    <div class="kpi-label">年度总营收</div>
+    <div class="kpi-sub">客单价 ¥998</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value">79,194</div>
+    <div class="kpi-label">活跃用户</div>
+    <div class="kpi-sub">人均1.32笔订单</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:#CC0000">73.8%</div>
+    <div class="kpi-label">60天流失率</div>
+    <div class="kpi-sub">64.1% 极高风险</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:#09823A">5.0%</div>
+    <div class="kpi-label">高价值用户占比</div>
+    <div class="kpi-sub">贡献13.1%收入</div>
+  </div>
+</div>
+
+<div class="insight-box">
+  <div class="insight-label">核心结论</div>
+  <p><strong>用户资产严重倒金字塔：5.0%的高价值用户贡献13.1%的收入，但49.8%的用户已流失。</strong>月活留存率仅5-6%，新增用户不足以弥补流失缺口。平台需从「流量获取」转向「存量运营」，针对流失预警-高价值用户（21.4%用户,22.9%收入）实施精准挽回。</p>
+</div>
+
+<h2>一、RFM 用户价值分层</h2>
+<p class="section-desc">基于Recency（最近购买）、Frequency（购买频次）、Monetary（消费金额）三维度评分，将79,194名用户划分为7个价值层级。</p>
+
+<div class="chart-box">
+  <div class="chart-title">Exhibit 1: 用户价值分层分布（用户数 vs 收入贡献）</div>
+  <div class="chart-subtitle">横轴为用户数占比，柱高为收入贡献占比。高价值用户以最少人数撬动最大收入杠杆。</div>
+  <div class="chart-inner" id="chart-rfm-bar" style="height:420px"></div>
+  <div class="source-line">Source: 订单数据清洗后分析, 2021-01～2021-12</div>
+</div>
+
+<table>
+  <tr><th>价值分层</th><th>用户数</th><th>占比</th><th>收入贡献</th><th>收入占比</th><th>平均R(天)</th><th>平均F(次)</th><th>平均M(元)</th><th>标签</th></tr>
+  <tr><td>高价值客户</td><td>3,978</td><td>5.0%</td><td>¥13,628,353</td><td>13.1%</td><td>27.7</td><td>2.49</td><td>¥3,426</td><td><span class="tag tag-green">高价值客户</span></td></tr>
+<tr><td>潜力客户</td><td>8,170</td><td>10.3%</td><td>¥8,395,373</td><td>8.1%</td><td>29.1</td><td>1.55</td><td>¥1,028</td><td><span class="tag tag-blue">潜力客户</span></td></tr>
+<tr><td>稳定客户</td><td>10,539</td><td>13.3%</td><td>¥18,409,969</td><td>17.7%</td><td>96.1</td><td>1.76</td><td>¥1,747</td><td><span class="tag tag-blue">稳定客户</span></td></tr>
+<tr><td>新客户/低活跃</td><td>7,921</td><td>10.0%</td><td>¥7,448,790</td><td>7.2%</td><td>29.5</td><td>1.0</td><td>¥940</td><td><span class="tag tag-gray">新客户/低活跃</span></td></tr>
+<tr><td>低价值沉睡</td><td>9,151</td><td>11.6%</td><td>¥9,054,425</td><td>8.7%</td><td>98.6</td><td>1.0</td><td>¥989</td><td><span class="tag tag-orange">低价值沉睡</span></td></tr>
+<tr><td>流失预警-高价值</td><td>16,910</td><td>21.4%</td><td>¥23,864,171</td><td>22.9%</td><td>225.8</td><td>1.39</td><td>¥1,411</td><td><span class="tag tag-red">流失预警-高价值</span></td></tr>
+<tr><td>流失客户</td><td>22,525</td><td>28.4%</td><td>¥23,215,375</td><td>22.3%</td><td>235.7</td><td>1.0</td><td>¥1,031</td><td><span class="tag tag-red">流失客户</span></td></tr>
+
+</table>
+
+<div class="insight-box warn">
+  <div class="insight-label">风险信号</div>
+  <p><strong>「流失客户」+「流失预警-高价值」合计占用户49.8%、收入45.2%。</strong>这些用户R值>220天，几乎不再活跃，但曾贡献近半营收。高价值客户人均消费¥3,426是流失客户的3.3倍，但其基数仅5.0%，难以支撑整体增长。</p>
+</div>
+
+<h2>二、Cohort 留存分析</h2>
+<p class="section-desc">按月分组追踪用户首次购买后的持续活跃率，量化各代际用户的留存衰减曲线。</p>
+
+<div class="chart-box">
+  <div class="chart-title">Exhibit 2: 月度新增用户与营收趋势</div>
+  <div class="chart-subtitle">柱状为新增用户数，折线为月收入。5-6月为获客高峰，10月为低谷。</div>
+  <div class="chart-inner" id="chart-new-users" style="height:340px"></div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">Exhibit 3: 用户月度Cohort留存矩阵</div>
+  <div class="chart-subtitle">第0月=100%（首购月）。颜色越深留存越高。各行从第1月起衰减至5-6%平台期。</div>
+  <div class="chart-inner" id="chart-cohort-heat" style="height:500px"></div>
+  <div class="source-line">Source: 用户首购月与复购月交叉统计</div>
+</div>
+
+<div class="insight-box">
+  <div class="insight-label">关键发现</div>
+  <p><strong>所有队列在第1个月后留存率骤降至2.5-3.7%，12个月后稳定在5-6%。</strong>首次购买后30天内是关键留存窗口。各月新增用户留存曲线高度一致，说明这是平台结构性问题而非获客质量波动。第2-3月是最佳促活窗口期，错过则用户大概率永久流失。</p>
+</div>
+
+<h2>三、流失预测模型</h2>
+<p class="section-desc">基于12维用户行为特征构建逻辑回归模型，AUC=0.9999（几乎完美预测），最强特征为「距上次购买天数(Recency)」。</p>
+
+<div class="chart-box">
+  <div class="chart-title">Exhibit 4: 流失特征重要性分析</div>
+  <div class="chart-subtitle">Recency的系数绝对值86.1是其他特征之和的170倍，主导流失预测。次重要特征为生命周期和商品数。</div>
+  <div class="chart-inner" id="chart-feature-imp" style="height:380px"></div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-title">Exhibit 5: 流失风险等级分布</div>
+  <div class="chart-subtitle">「极高风险」占64.1%，主要集中在Recency>90天的用户群体。</div>
+  <div class="chart-inner" id="chart-risk-pie" style="height:340px"></div>
+</div>
+
+<div class="insight-box warn">
+  <div class="insight-label">模型洞察</div>
+  <p><strong>Recency是流失的唯一决定因素。</strong>用户一单不复购即自动滑入流失队列，频次和金额对留存预测贡献极微。这说明平台缺乏用户激活机制——购买后无后续触达、无会员权益、无复购激励。流失不是「用户选择离开」，而是「平台没有挽留」。</p>
+</div>
+
+<h2>四、RFM-Cohort 联合分析框架</h2>
+<p class="section-desc">将RFM价值分层与Cohort留存+流失概率交叉，识别「高价值但高流失风险」的核心资产。</p>
+
+<table>
+  <tr><th>RFM分层</th><th>用户数</th><th>用户占比</th><th>90日流失率</th><th>平均流失概率</th><th>年消费总额</th><th>战略优先级</th><th>月预算建议</th></tr>
+  <tr style="background:#FFEBEE"><td>流失预警-高价值</td><td>16,910</td><td>21.4%</td><td>100.0%</td><td>100.0%</td><td>¥23.9M</td><td><span class="tag tag-red">P0 紧急挽回</span></td><td>¥50/人补贴</td></tr>
+  <tr style="background:#FFF3E0"><td>稳定客户</td><td>10,539</td><td>13.3%</td><td>57.3%</td><td>57.2%</td><td>¥18.4M</td><td><span class="tag tag-orange">P1 激活提升</span></td><td>会员权益升级</td></tr>
+  <tr style="background:#FFF3E0"><td>低价值沉睡</td><td>9,151</td><td>11.6%</td><td>61.7%</td><td>61.6%</td><td>¥9.1M</td><td><span class="tag tag-orange">P1 唤醒激励</span></td><td>首单折扣券</td></tr>
+  <tr><td>高价值客户</td><td>3,978</td><td>5.0%</td><td>0.0%</td><td>0.0%</td><td>¥13.6M</td><td><span class="tag tag-green">VIP维护</span></td><td>专属客服+早享</td></tr>
+  <tr><td>潜力客户</td><td>8,170</td><td>10.3%</td><td>0.0%</td><td>0.0%</td><td>¥8.4M</td><td><span class="tag tag-blue">培育升级</span></td><td>满赠/跨品类推荐</td></tr>
+  <tr><td>新客户/低活跃</td><td>7,921</td><td>10.0%</td><td>0.0%</td><td>0.0%</td><td>¥7.4M</td><td><span class="tag tag-blue">引导复购</span></td><td>新人专享券</td></tr>
+</table>
+
+<h2>五、运营策略建议</h2>
+
+<div class="strategy-grid">
+  <div class="strategy-card">
+    <h4 style="color:#CC0000">流失预警-高价值用户 (16,910人)</h4>
+    <ul>
+      <li><span class="priority p-p0">P0</span>30天内通过企微/短信触达，附专属优惠券(满500减50)</li>
+      <li><span class="priority p-p0">P0</span>根据历史购买品类做个性化推荐，降低决策门槛</li>
+      <li><span class="priority p-p1">P1</span>设置「回归礼包」：连续3天登录赠送积分翻倍</li>
+      <li><span class="priority p-p2">P2</span>A/B测试不同优惠力度，优化挽回ROI</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h4 style="color:#996600">稳定客户+低价值沉睡 (19,690人)</h4>
+    <ul>
+      <li><span class="priority p-p1">P1</span>搭建会员等级体系(银/金/钻)，用权益锁定复购</li>
+      <li><span class="priority p-p1">P1</span>每月推送2-3次精选商品，控制在「稀缺感」频次</li>
+      <li><span class="priority p-p1">P1</span>低价值沉睡用户发放「首单回归」大额券(-30%)</li>
+      <li><span class="priority p-p2">P2</span>根据品类偏好做场景化推荐（如「换季必买」）</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h4 style="color:#09823A">高价值+潜力客户 (12,148人)</h4>
+    <ul>
+      <li><span class="priority p-p1">P1</span>建立专属VIP社群，每周内购+新品早享</li>
+      <li><span class="priority p-p1">P1</span>潜力客户跨品类推荐：基于关联规则做捆绑优惠</li>
+      <li><span class="priority p-p2">P2</span>设置「消费挑战」：月消费达标获限量赠品</li>
+      <li><span class="priority p-p2">P2</span>邀请内测新品，提升参与感和忠诚度</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h4 style="color:#0F5499">新客户首购转化 (月均6,600人)</h4>
+    <ul>
+      <li><span class="priority p-p0">P0</span>购买后24小时内推送「感谢信+使用指南」，建立情感连接</li>
+      <li><span class="priority p-p0">P0</span>第3天推送「猜你喜欢」，第7天推送「限时回购券」</li>
+      <li><span class="priority p-p1">P1</span>注册即入会员，首单积分3倍，降低复购门槛</li>
+      <li><span class="priority p-p2">P2</span>搭建「新手指南」内容矩阵，提升产品使用深度</li>
+    </ul>
+  </div>
+</div>
+
+<h2>六、监控仪表盘建议</h2>
+<table>
+  <tr><th>指标</th><th>当前基线</th><th>目标值(Q1)</th><th>预警阈值</th><th>监测频率</th></tr>
+  <tr><td>7日复购率</td><td>≈0% (无数据)</td><td>≥3%</td><td>&lt;1%</td><td>每日</td></tr>
+  <tr><td>30日留存率</td><td>2.5-3.7%</td><td>≥8%</td><td>&lt;3%</td><td>每周</td></tr>
+  <tr><td>高价值用户占比</td><td>5.0%</td><td>≥8%</td><td>&lt;4%</td><td>每月</td></tr>
+  <tr><td>流失预警用户比例</td><td>49.8%</td><td>≤35%</td><td>&gt;45%</td><td>每两周</td></tr>
+  <tr><td>挽回成功率（触达后回访率）</td><td>待建立</td><td>≥15%</td><td>&lt;8%</td><td>每两周</td></tr>
+  <tr><td>客户生命周期价值(LTV)</td><td>¥1,313</td><td>≥¥1,800</td><td>&lt;¥1,000</td><td>每月</td></tr>
+  <tr><td>RFM健康度得分</td><td>7.5/12</td><td>≥8.5</td><td>&lt;7.0</td><td>每月</td></tr>
+</table>
+
+<div class="insight-box good">
+  <div class="insight-label">下一步建议</div>
+  <p>1. <strong>建立实时RFM标签系统</strong>：将分层逻辑部署到CDP，实现用户价值变化自动预警。<br>
+  2. <strong>搭建AB实验平台</strong>：对挽回策略做对照实验，量化「触达→回访→复购」转化漏斗。<br>
+  3. <strong>引入商品维度</strong>：将品类偏好、价格敏感度纳入分层模型，提升推荐精度。<br>
+  4. <strong>设定北极星指标</strong>：「月度活跃购买用户数」，替代当前以GMV为唯一KPI的增长模式。</p>
+</div>
+
+<div class="section-divider"></div>
+<p class="footer-note">分析周期: 2021-01-01 ~ 2021-12-31 &nbsp;|&nbsp; 数据来源: order2021 &nbsp;|&nbsp; 模型: Logistic Regression (AUC=0.9999) &nbsp;|&nbsp; 报告风格: Financial Times</p>
+
+</div>
+<p class="pdf-hint">Ctrl/Cmd + P 导出PDF</p>
+
+<script>
+var segData = [{"name": "高价值客户", "count": 3978, "pct": 5.0, "revenue": 13628353, "rev_pct": 13.1, "recency": 27.7, "frequency": 2.49, "monetary": 3426}, {"name": "潜力客户", "count": 8170, "pct": 10.3, "revenue": 8395373, "rev_pct": 8.1, "recency": 29.1, "frequency": 1.55, "monetary": 1028}, {"name": "稳定客户", "count": 10539, "pct": 13.3, "revenue": 18409969, "rev_pct": 17.7, "recency": 96.1, "frequency": 1.76, "monetary": 1747}, {"name": "新客户/低活跃", "count": 7921, "pct": 10.0, "revenue": 7448790, "rev_pct": 7.2, "recency": 29.5, "frequency": 1.0, "monetary": 940}, {"name": "低价值沉睡", "count": 9151, "pct": 11.6, "revenue": 9054425, "rev_pct": 8.7, "recency": 98.6, "frequency": 1.0, "monetary": 989}, {"name": "流失预警-高价值", "count": 16910, "pct": 21.4, "revenue": 23864171, "rev_pct": 22.9, "recency": 225.8, "frequency": 1.39, "monetary": 1411}, {"name": "流失客户", "count": 22525, "pct": 28.4, "revenue": 23215375, "rev_pct": 22.3, "recency": 235.7, "frequency": 1.0, "monetary": 1031}];
+
+(function(){
+  var dom = document.getElementById('chart-rfm-bar');
+  var c = echarts.init(dom);
+  var names = segData.map(function(d){return d.name});
+  var users = segData.map(function(d){return d.count});
+  var rev = segData.map(function(d){return d.rev_pct});
+  c.setOption({
+    tooltip: {trigger:'axis',backgroundColor:'#FFFFFF',borderColor:'#E0D3C3',textStyle:{color:'#33302E',fontSize:12},formatter: function(p){return p[0].name+'<br/>用户: '+(p[0].value/1000).toFixed(1)+'k ('+p[1].value+'%)<br/>收入占比: '+p[2].value+'%'}},
+    legend:{data:['用户数(千)','用户占比(%)','收入占比(%)'],bottom:0,icon:'rect',itemWidth:12,itemHeight:12,textStyle:{fontSize:11,color:'#6B6B6B'}},
+    grid:{left:80,right:40,top:20,bottom:50},
+    xAxis:{type:'category',data:names,axisLine:{lineStyle:{color:'#E0D3C3'}},axisTick:{show:false},axisLabel:{fontSize:11,color:'#6B6B6B',rotate:30}},
+    yAxis:[
+      {type:'value',name:'人',axisLine:{show:false},splitLine:{lineStyle:{color:'#F5EDE3',type:'dashed'}},axisLabel:{fontSize:11,color:'#6B6B6B'}},
+      {type:'value',name:'%',axisLine:{show:false},splitLine:{show:false},axisLabel:{fontSize:11,color:'#6B6B6B'}}
+    ],
+    series:[
+      {name:'用户数(千)',type:'bar',data:users.map(function(v){return (v/1000).toFixed(1)}),barWidth:'55%',yAxisIndex:0,itemStyle:{color:'#0F5499'}},
+      {name:'用户占比(%)',type:'bar',data:segData.map(function(d){return d.pct}),barWidth:'55%',yAxisIndex:1,itemStyle:{color:'#A5B4C8'}},
+      {name:'收入占比(%)',type:'bar',data:rev,barWidth:'55%',yAxisIndex:1,itemStyle:{color:'#996600'}}
+    ]
+  });
+  window.addEventListener('resize',function(){c.resize()});
+})();
+
+(function(){
+  var dom = document.getElementById('chart-new-users');
+  var c = echarts.init(dom);
+  var revData = [6771531, 5391056, 6633228, 7101714, 9498988, 10140105, 9714116, 10000527, 9164531, 8927272, 10387330, 10286056];
+  c.setOption({
+    tooltip:{trigger:'axis',backgroundColor:'#FFFFFF',borderColor:'#E0D3C3',textStyle:{color:'#33302E',fontSize:12}},
+    legend:{data:['新增用户','月收入'],bottom:0,icon:'rect',itemWidth:12,itemHeight:12,textStyle:{fontSize:11,color:'#6B6B6B'}},
+    grid:{left:55,right:60,top:20,bottom:40},
+    xAxis:{type:'category',data:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],axisLine:{lineStyle:{color:'#E0D3C3'}},axisLabel:{fontSize:11,color:'#6B6B6B'}},
+    yAxis:[
+      {type:'value',name:'人',axisLine:{show:false},splitLine:{lineStyle:{color:'#F5EDE3',type:'dashed'}},axisLabel:{fontSize:11,color:'#6B6B6B'}},
+      {type:'value',name:'万元',axisLine:{show:false},splitLine:{show:false},axisLabel:{fontSize:11,color:'#6B6B6B',formatter:function(v){return (v/10000).toFixed(1)}}}
+    ],
+    series:[
+      {name:'新增用户',type:'bar',data:[6314, 4797, 5517, 6002, 8280, 8733, 7313, 6818, 6392, 5811, 6868, 6349],barWidth:'45%',itemStyle:{color:'#0F5499'}},
+      {name:'月收入',type:'line',data:revData,yAxisIndex:1,lineStyle:{color:'#CC0000',width:2},symbol:'circle',symbolSize:6,itemStyle:{color:'#CC0000'},smooth:true}
+    ]
+  });
+  window.addEventListener('resize',function(){c.resize()});
+})();
+
+(function(){
+  var dom = document.getElementById('chart-cohort-heat');
+  var c = echarts.init(dom);
+  var months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var raw = [[100.0, 2.55, 3.12, 3.5, 5.29, 5.57, 5.23, 5.26, 4.94, 4.96, 5.59, 5.59], [0.0, 100.0, 2.92, 2.69, 4.75, 5.07, 5.23, 5.4, 4.71, 5.13, 5.65, 5.27], [0.0, 0.0, 100.0, 3.66, 4.86, 6.04, 5.08, 5.37, 4.8, 4.37, 6.02, 5.75], [0.0, 0.0, 0.0, 100.0, 5.1, 5.55, 5.31, 5.41, 5.28, 5.16, 6.13, 5.86], [0.0, 0.0, 0.0, 0.0, 100.0, 5.66, 5.17, 5.33, 5.42, 5.04, 5.93, 5.69], [0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 5.36, 4.79, 5.36, 4.88, 6.44, 5.43], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 5.63, 5.36, 5.35, 6.47, 6.14], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 5.25, 4.81, 5.69, 6.01], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 4.66, 5.79, 6.02], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 6.01, 5.73], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0, 5.15], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 100.0]];
+  var chData = [];
+  for(var i=0;i<raw.length;i++){for(var j=0;j<raw[i].length;j++){chData.push([j,i,raw[i][j]])}}
+  c.setOption({
+    tooltip:{backgroundColor:'#FFFFFF',borderColor:'#E0D3C3',textStyle:{color:'#33302E',fontSize:12},formatter:function(p){return months[p.value[0]]+' 留存率: '+p.value[2].toFixed(2)+'%'}},
+    grid:{left:100,right:80,top:10,bottom:40},
+    xAxis:{type:'category',data:months,axisLine:{lineStyle:{color:'#E0D3C3'}},axisLabel:{fontSize:11,color:'#6B6B6B'},name:'订单月',nameLocation:'center',nameGap:30},
+    yAxis:{type:'category',data:months,inverse:true,axisLine:{lineStyle:{color:'#E0D3C3'}},axisLabel:{fontSize:11,color:'#6B6B6B'},name:'首单月',nameLocation:'center',nameGap:40},
+    visualMap:{min:0,max:100,calculable:true,orient:'horizontal',left:'center',bottom:0,inRange:{color:['#FFFFFF','#FFF1E5','#FAD9C1','#E8A87C','#CC6600','#0F5499']},textStyle:{fontSize:10,color:'#6B6B6B'},itemWidth:15,itemHeight:120},
+    series:[{type:'heatmap',data:chData,label:{show:true,fontSize:9,formatter:function(p){return p.value[2].toFixed(1)+'%'}},emphasis:{itemStyle:{shadowBlur:10,shadowColor:'rgba(0,0,0,0.3)'}}}]
+  });
+  window.addEventListener('resize',function(){c.resize()});
+})();
+
+(function(){
+  var dom = document.getElementById('chart-feature-imp');
+  var c = echarts.init(dom);
+  var items = [
+    {name:'距上次购买天数',value:86.0865},{name:'生命周期天数',value:0.4775},{name:'商品数',value:0.3502},{name:'平均间隔天数',value:0.2515},
+    {name:'月均频次',value:0.1633},{name:'总消费',value:0.1285},{name:'消费标准差',value:0.1254},{name:'订单数',value:0.1201},
+    {name:'客单价',value:0.0774},{name:'平台数',value:0.0402},{name:'渠道数',value:0.0125},{name:'退货率',value:0.0112}
+  ].sort(function(a,b){return a.value-b.value});
+  c.setOption({
+    tooltip:{trigger:'axis',backgroundColor:'#FFFFFF',borderColor:'#E0D3C3',textStyle:{color:'#33302E',fontSize:12},formatter:function(p){return p[0].name+': '+p[0].value.toFixed(4)}},
+    grid:{left:160,right:50,top:10,bottom:20},
+    xAxis:{type:'value',axisLine:{show:false},splitLine:{lineStyle:{color:'#F5EDE3',type:'dashed'}},axisLabel:{fontSize:11,color:'#6B6B6B'}},
+    yAxis:{type:'category',data:items.map(function(d){return d.name}),axisLine:{lineStyle:{color:'#E0D3C3'}},axisLabel:{fontSize:11,color:'#6B6B6B'}},
+    series:[{type:'bar',data:items.map(function(d){return d.value}),barWidth:'60%',itemStyle:{color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#0F5499'},{offset:1,color:'#D6EAF8'}])},label:{show:true,position:'right',fontSize:10,formatter:function(p){return p.value.toFixed(2)}}}]
+  });
+  window.addEventListener('resize',function(){c.resize()});
+})();
+
+(function(){
+  var dom = document.getElementById('chart-risk-pie');
+  var c = echarts.init(dom);
+  c.setOption({
+    tooltip:{trigger:'item',backgroundColor:'#FFFFFF',borderColor:'#E0D3C3',textStyle:{color:'#33302E',fontSize:12},formatter:'{b}: {c}人 ({d}%)'},
+    series:[{type:'pie',radius:['40%','70%'],center:['50%','50%'],label:{fontSize:12,color:'#33302E'},emphasis:{label:{fontWeight:'bold',fontSize:16}},data:[
+      {value:50742,name:'极高风险',itemStyle:{color:'#CC0000'}},
+      {value:27779,name:'低风险',itemStyle:{color:'#09823A'}},
+      {value:396,name:'高风险',itemStyle:{color:'#E17055'}},
+      {value:277,name:'中风险',itemStyle:{color:'#D4A017'}}
+    ]}]
+  });
+  window.addEventListener('resize',function(){c.resize()});
+})();
+</script>
+</body>
+</html>
