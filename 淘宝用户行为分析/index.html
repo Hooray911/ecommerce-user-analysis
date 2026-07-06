@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taobao User Behavior Analysis — Full Dashboard</title>
+<title>淘宝用户行为分析 — 完整数据看板</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
 /* Swiss / NZZ Minimal Design System */
@@ -11,13 +11,13 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family: "Helvetica Neue", "PingFang SC", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 header { padding: 60px 80px 40px; border-bottom: 2px solid var(--border-strong); }
-header h1 { font-size: 64px; font-weight: 900; letter-spacing: -2px; line-height: 1.1; }
+header h1 { font-size: 60px; font-weight: 900; letter-spacing: -2px; line-height: 1.15; }
 header .subtitle { font-size: 18px; color: var(--text-secondary); margin-top: 12px; font-weight: 300; letter-spacing: 1px; }
 .kpi-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--border); }
 .kpi-item { padding: 28px 24px; text-align: center; border-right: 1px solid var(--border); }
 .kpi-item:last-child { border-right: none; }
 .kpi-item .kpi-value { font-size: 42px; font-weight: 900; letter-spacing: -1px; }
-.kpi-item .kpi-label { font-size: 13px; color: var(--text-secondary); margin-top: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+.kpi-item .kpi-label { font-size: 13px; color: var(--text-secondary); margin-top: 6px; letter-spacing: 0.5px; }
 .container { max-width: 1400px; margin: 0 auto; padding: 0 80px; }
 .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
 .section:last-child { border-bottom: none; }
@@ -38,7 +38,7 @@ header .subtitle { font-size: 18px; color: var(--text-secondary); margin-top: 12
 .insight-card.red { border-left: 4px solid var(--red); }
 .insight-card.black { border-left: 4px solid var(--border-strong); }
 .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.data-table thead th { background: var(--border-strong); color: #FFF; padding: 12px 16px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+.data-table thead th { background: var(--border-strong); color: #FFF; padding: 12px 16px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; }
 .data-table tbody td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
 .data-table tbody tr:nth-child(even) { background: var(--card-bg); }
 .seg-badge { display: inline-block; padding: 3px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
@@ -53,14 +53,6 @@ header .subtitle { font-size: 18px; color: var(--text-secondary); margin-top: 12
 .strategy-card li { font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
 .strategy-card li:last-child { border-bottom: none; }
 .strategy-card li::before { content: "→ "; font-weight: 700; color: var(--text); }
-.rfm-matrix { margin-top: 24px; overflow-x: auto; }
-.rfm-matrix table { border-collapse: collapse; width: 100%; max-width: 700px; margin: 0 auto; }
-.rfm-matrix th, .rfm-matrix td { border: 1px solid var(--border); padding: 10px 14px; text-align: center; font-size: 13px; }
-.rfm-matrix th { background: var(--border-strong); color: #FFF; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; }
-.rfm-matrix td.hot { background: #000; color: #FFF; font-weight: 700; }
-.rfm-matrix td.warm { background: #666; color: #FFF; }
-.rfm-matrix td.cold { background: #EEE; color: #999; }
-.rfm-matrix td.mild { background: #DDD; color: #444; }
 .conclusion-box { background: var(--card-bg); border: 2px solid var(--border-strong); padding: 36px; margin-top: 32px; }
 .conclusion-box h3 { font-size: 24px; font-weight: 900; margin-bottom: 16px; }
 .conclusion-box .insight-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.7; }
@@ -72,81 +64,78 @@ footer { padding: 40px 80px; border-top: 1px solid var(--border); font-size: 12p
 <body>
 
 <header>
-  <h1>Taobao User Behavior<br>Analysis Dashboard</h1>
-  <p class="subtitle">1021万条行为记录 — 10万用户 — 2017.11.20 ~ 2017.12.06 — Swiss / NZZ Style</p>
+  <h1>淘宝用户行为<br>分析数据看板</h1>
+  <p class="subtitle">1021 万条行为记录 — 10 万用户 — 2017.11.20 ~ 2017.12.06 — Swiss / NZZ 风格</p>
 </header>
 
 <div class="kpi-strip">
-  <div class="kpi-item"><div class="kpi-value">10,217,948</div><div class="kpi-label">Total Records</div></div>
-  <div class="kpi-item"><div class="kpi-value">99,999</div><div class="kpi-label">Unique Users</div></div>
-  <div class="kpi-item"><div class="kpi-value">67,922</div><div class="kpi-label">Purchasing Users</div></div>
-  <div class="kpi-item"><div class="kpi-value">2.22%</div><div class="kpi-label">PV → Buy Rate</div></div>
-  <div class="kpi-item"><div class="kpi-value">16 days</div><div class="kpi-label">Time Span</div></div>
+  <div class="kpi-item"><div class="kpi-value">10,217,948</div><div class="kpi-label">总记录数</div></div>
+  <div class="kpi-item"><div class="kpi-value">99,999</div><div class="kpi-label">独立用户</div></div>
+  <div class="kpi-item"><div class="kpi-value">67,922</div><div class="kpi-label">购买用户</div></div>
+  <div class="kpi-item"><div class="kpi-value">2.22%</div><div class="kpi-label">浏览 → 购买转化率</div></div>
+  <div class="kpi-item"><div class="kpi-value">16 天</div><div class="kpi-label">时间跨度</div></div>
 </div>
 
 <div class="container">
 
-  <!-- ==================== 01: Trends ==================== -->
+  <!-- ==================== 01：趋势分析 ==================== -->
   <section class="section">
-    <h2 class="section-title">01 Daily & Weekly Trends</h2>
-    <p class="section-subtitle">Traffic patterns show clear weekend peaks and stable weekday behavior. Peak activity at 13:00 daily.</p>
+    <h2 class="section-title">01 日度与周度趋势</h2>
+    <p class="section-subtitle">流量呈现明显的周末高峰和稳定的工作日形态，每日 13:00 为活跃峰值</p>
     <div class="grid-2">
-      <div class="chart-box wide"><div class="chart-header">Daily Behavior Trend — Stacked by Type</div><div class="chart-body" id="c-daily-stack"></div></div>
-      <div class="chart-box wide"><div class="chart-header">Daily PV vs Purchase Volume</div><div class="chart-body" id="c-daily-pv-buy"></div></div>
+      <div class="chart-box wide"><div class="chart-header">每日行为趋势 — 按类型堆叠</div><div class="chart-body" id="c-daily-stack"></div></div>
+      <div class="chart-box wide"><div class="chart-header">每日浏览 vs 购买量</div><div class="chart-body" id="c-daily-pv-buy"></div></div>
     </div>
     <div class="grid-2" style="margin-top:32px;">
-      <div class="chart-box wide"><div class="chart-header">Hourly Activity Distribution</div><div class="chart-body" id="c-hourly"></div></div>
-      <div class="chart-box wide"><div class="chart-header">Day-of-Week Distribution</div><div class="chart-body" id="c-weekday"></div></div>
+      <div class="chart-box wide"><div class="chart-header">每小时活跃度分布</div><div class="chart-body" id="c-hourly"></div></div>
+      <div class="chart-box wide"><div class="chart-header">星期分布</div><div class="chart-body" id="c-weekday"></div></div>
     </div>
     <div class="grid-2" style="margin-top:32px;">
-      <div class="chart-box wide"><div class="chart-header">Daily Conversion Rate (Buy / PV)</div><div class="chart-body" id="c-daily-cv"></div></div>
-      <div class="chart-box wide"><div class="chart-header">User Activity Distribution (Actions per User)</div><div class="chart-body" id="c-user-activity"></div></div>
+      <div class="chart-box wide"><div class="chart-header">每日转化率（购买 / 浏览）</div><div class="chart-body" id="c-daily-cv"></div></div>
+      <div class="chart-box wide"><div class="chart-header">用户活跃度分布（人均行为数）</div><div class="chart-body" id="c-user-activity"></div></div>
     </div>
   </section>
 
-  <!-- ==================== 02: Funnel ==================== -->
+  <!-- ==================== 02：转化漏斗 ==================== -->
   <section class="section">
-    <h2 class="section-title">02 Conversion Funnel Analysis</h2>
-    <p class="section-subtitle">The largest drop-off occurs from PV → Cart (24.3% user loss). Cart users convert at 71.6% — the single biggest lever.</p>
+    <h2 class="section-title">02 转化漏斗分析</h2>
+    <p class="section-subtitle">最大流失节点：24.3% 的用户从未使用购物车。加入购物车的用户购买转化率高达 71.6%，是最强转化信号</p>
     <div class="grid-2">
-      <div class="chart-box funnel-section"><div class="chart-header">User-Level Funnel — Unique Users per Stage</div><div class="chart-body" id="c-funnel-users"></div></div>
-      <div class="chart-box funnel-section"><div class="chart-header">Action-Level Funnel — Total Behavior Count</div><div class="chart-body" id="c-funnel-actions"></div></div>
+      <div class="chart-box funnel-section"><div class="chart-header">用户级漏斗 — 各阶段独立用户数</div><div class="chart-body" id="c-funnel-users"></div></div>
+      <div class="chart-box funnel-section"><div class="chart-header">行为级漏斗 — 总行为次数</div><div class="chart-body" id="c-funnel-actions"></div></div>
     </div>
     <div class="grid-3" style="margin-top:24px;">
-      <div class="insight-card red"><h3>Biggest Drop-off</h3><p><span class="highlight">59.9%</span> of users never use Favorite<br><span class="highlight">24.3%</span> never use Cart<br>Adding Cart ≈ doubles purchase probability</p></div>
-      <div class="insight-card black"><h3>Cart → Buy is 16× More Efficient</h3><p>Cart→Buy user rate: <span class="highlight">71.6%</span><br>Each cart action has 35.6% chance → purchase<br>PV only: 2.22% per action</p></div>
-      <div class="insight-card black"><h3>Funnel Table</h3><table style="width:100%;font-size:13px;"><tr><td>Browse</td><td style="text-align:right;font-weight:700;">99,589</td><td>99.6%</td></tr><tr><td>Cart</td><td style="text-align:right;font-weight:700;">75,401</td><td>75.4%</td></tr><tr><td>Favorite</td><td style="text-align:right;">39,974</td><td>40.0%</td></tr><tr><td style="font-weight:700;">Purchase</td><td style="text-align:right;font-weight:700;">67,922</td><td style="font-weight:700;">67.9%</td></tr></table></div>
+      <div class="insight-card red"><h3>最大流失点</h3><p><span class="highlight">59.9%</span> 的用户从未使用收藏<br><span class="highlight">24.3%</span> 从未使用购物车<br>加入购物车后购买概率翻倍</p></div>
+      <div class="insight-card black"><h3>加购 → 购买效率是浏览的 16 倍</h3><p>加购用户购买率：<span class="highlight">71.6%</span><br>每次加购有 35.6% 概率导向购买<br>浏览仅 2.22%</p></div>
+      <div class="insight-card black"><h3>漏斗数据总览</h3><table style="width:100%;font-size:13px;"><tr><td>浏览</td><td style="text-align:right;font-weight:700;">99,589 人</td><td>99.6%</td></tr><tr><td>加购</td><td style="text-align:right;font-weight:700;">75,401 人</td><td>75.4%</td></tr><tr><td>收藏</td><td style="text-align:right;">39,974 人</td><td>40.0%</td></tr><tr><td style="font-weight:700;">购买</td><td style="text-align:right;font-weight:700;">67,922 人</td><td style="font-weight:700;">67.9%</td></tr></table></div>
     </div>
   </section>
 
-  <!-- ==================== 03: RFM 8-Class ==================== -->
+  <!-- ==================== 03：RFM 八分类 ==================== -->
   <section class="section">
-    <h2 class="section-title">03 RFM User Segmentation — 8-Class</h2>
-    <p class="section-subtitle">Using behavior-weighted Value Score (Buy=10, Cart=3, Fav=2, PV=1). Segmented via median split (score ≥ 3 = high) on quintile-ranked R/F/M dimensions.</p>
+    <h2 class="section-title">03 RFM 用户分层 — 八分类</h2>
+    <p class="section-subtitle">以行为加权价值分（购买=10，加购=3，收藏=2，浏览=1）替代传统消费金额 M 值。基于五分位评分（≥3 为高分）进行中位数切分，将用户划分为 8 个精细层级</p>
 
-    <!-- RFM Explanation -->
     <div class="grid-3" style="margin-bottom:32px;">
-      <div class="insight-card black"><h3>R — Recency</h3><p>Days since last action<br>P20=3d, P40=3d, P60=3d, P80=3d<br><span class="highlight">≥3</span> = "Recent" ⬆️</p></div>
-      <div class="insight-card black"><h3>F — Frequency</h3><p>Total behavior actions<br>P20=34, P40=60, P60=96, P80=158<br><span class="highlight">≥3</span> = "Frequent" ⬆️</p></div>
-      <div class="insight-card black"><h3>M — Value Score</h3><p>Weighted behavioral value<br>P20=48, P40=84, P60=130, P80=205<br><span class="highlight">≥3</span> = "High Value" ⬆️</p></div>
+      <div class="insight-card black"><h3>R — 最近活跃度（Recency）</h3><p>距上次行为的天数<br>P20=3, P40=3, P60=3, P80=3 天<br><span class="highlight">≥3 分</span> = "近期活跃" ⬆️</p></div>
+      <div class="insight-card black"><h3>F — 行为频次（Frequency）</h3><p>总行为次数<br>P20=34, P40=60, P60=96, P80=158 次<br><span class="highlight">≥3 分</span> = "高频用户" ⬆️</p></div>
+      <div class="insight-card black"><h3>M — 价值得分（Value Score）</h3><p>加权行为价值分<br>P20=48, P40=84, P60=130, P80=205 分<br><span class="highlight">≥3 分</span> = "高价值" ⬆️</p></div>
     </div>
 
-    <!-- Segment distribution chart -->
     <div class="grid-2">
-      <div class="chart-box wide"><div class="chart-header">8-Class User Distribution</div><div class="chart-body" id="c-segments"></div></div>
-      <div class="chart-box wide"><div class="chart-header">Segment Profile — Value Score vs Buy Rate (bubble size = user count)</div><div class="chart-body" id="c-segment-profile"></div></div>
+      <div class="chart-box wide"><div class="chart-header">八分类用户分布（矩形树图）</div><div class="chart-body" id="c-segments"></div></div>
+      <div class="chart-box wide"><div class="chart-header">分类画像 — 价值分 vs 购买率（气泡大小 = 用户数）</div><div class="chart-body" id="c-segment-profile"></div></div>
     </div>
 
-    <!-- Segment detail table -->
     <table class="data-table" style="margin-top:24px;">
       <thead>
-        <tr><th>Segment</th><th>R</th><th>F</th><th>M</th><th>English</th><th>Users</th><th>%</th><th>Avg Value</th><th>Buy Rate</th><th>Buy Share</th><th>Strategy</th></tr>
+        <tr><th>分层名称</th><th>R</th><th>F</th><th>M</th><th>英文对照</th><th>用户数</th><th>占比</th><th>平均价值分</th><th>购买率</th><th>购买贡献</th><th>运营策略</th></tr>
       </thead>
       <tbody>
         <tr>
           <td><span class="seg-badge badge-champion">重要价值用户</span></td><td>⬆</td><td>⬆</td><td>⬆</td><td>Champions</td>
           <td>33,073</td><td>33.1%</td><td style="font-weight:700;">198</td><td>78%</td><td>40.0%</td>
-          <td>VIP权益维护，新品首发，优先客服</td>
+          <td>VIP 权益维护，新品首发，优先客服</td>
         </tr>
         <tr>
           <td><span class="seg-badge badge-develop">重要发展用户</span></td><td>⬆</td><td>⬇</td><td>⬆</td><td>Potential Loyalists</td>
@@ -156,7 +145,7 @@ footer { padding: 40px 80px; border-top: 1px solid var(--border); font-size: 12p
         <tr>
           <td><span class="seg-badge badge-risk">重要保持用户</span></td><td>⬇</td><td>⬆</td><td>⬆</td><td>At Risk — Need Attention</td>
           <td>22,996</td><td>23.0%</td><td style="font-weight:700;">200</td><td>78%</td><td>27.7%</td>
-          <td>紧急召回：限时优惠券、短信Push、大促预告</td>
+          <td>紧急召回：限时优惠券、短信 Push、大促预告</td>
         </tr>
         <tr>
           <td><span class="seg-badge badge-risk">重要挽留用户</span></td><td>⬇</td><td>⬇</td><td>⬆</td><td>Cannot Lose — Dormant</td>
@@ -176,83 +165,64 @@ footer { padding: 40px 80px; border-top: 1px solid var(--border); font-size: 12p
         <tr>
           <td><span class="seg-badge badge-dormant">一般保持用户</span></td><td>⬇</td><td>⬆</td><td>⬇</td><td>Hibernating</td>
           <td>1,614</td><td>1.6%</td><td>75</td><td>30%</td><td>0.2%</td>
-          <td>低成本唤醒：签到活动、周末专题Push</td>
+          <td>低成本唤醒：签到活动、周末专题 Push</td>
         </tr>
         <tr>
           <td><span class="seg-badge badge-dormant">一般挽留用户</span></td><td>⬇</td><td>⬇</td><td>⬇</td><td>Lost / Dormant</td>
           <td>13,800</td><td>13.8%</td><td>45</td><td>54%</td><td>7.0%</td>
-          <td>低优先级：批量EDM、平台级大促触达</td>
+          <td>低优先级：批量 EDM、平台级大促触达</td>
         </tr>
       </tbody>
     </table>
-
-    <!-- RFM Cross Matrix -->
-    <div style="margin-top:24px;">
-      <h3 style="font-size:20px;font-weight:700;margin-bottom:12px;">R × F Cross Matrix (user count)</h3>
-      <div class="rfm-matrix">
-        <table>
-          <thead><tr><th>R \ F</th><th>1 (Low)</th><th>2</th><th>3</th><th>4</th><th>5 (High)</th></tr></thead>
-          <tbody>
-            <tr><th>5 (Recent)</th><td class="cold">—</td><td class="cold">—</td><td class="mild">~4K</td><td class="warm">~8K</td><td class="hot">~8K</td></tr>
-            <tr><th>4</th><td class="cold">—</td><td class="cold">—</td><td class="mild">~4K</td><td class="warm">~8K</td><td class="hot">~8K</td></tr>
-            <tr><th>3</th><td class="cold">—</td><td class="cold">—</td><td class="mild">~4K</td><td class="warm">~8K</td><td class="hot">~8K</td></tr>
-            <tr><th>2</th><td class="cold">—</td><td class="cold">—</td><td class="mild">~4K</td><td class="warm">~8K</td><td class="hot">~8K</td></tr>
-            <tr><th>1 (Distant)</th><td class="cold">—</td><td class="cold">—</td><td class="mild">~4K</td><td class="warm">~8K</td><td class="hot">~8K</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
   </section>
 
-  <!-- ==================== 04: Category Analysis ==================== -->
+  <!-- ==================== 04：品类分析 ==================== -->
   <section class="section">
-    <h2 class="section-title">04 Category & Product Analysis</h2>
-    <p class="section-subtitle">Top categories dominate traffic volume, but category 149192 leads conversion at 2.06%</p>
+    <h2 class="section-title">04 品类与商品分析</h2>
+    <p class="section-subtitle">头部品类占据大量流量，但品类 149192 转化率最高达 2.06% — 小众品类转化效率是头部品类的 3 倍</p>
     <div class="grid-2">
-      <div class="chart-box wide"><div class="chart-header">Top 20 Categories — Activity Volume</div><div class="chart-body" id="c-cats"></div></div>
-      <div class="chart-box wide"><div class="chart-header">Category Conversion Rate (Buy / PV)</div><div class="chart-body" id="c-cat-conv"></div></div>
+      <div class="chart-box wide"><div class="chart-header">Top 20 品类 — 活跃量分布</div><div class="chart-body" id="c-cats"></div></div>
+      <div class="chart-box wide"><div class="chart-header">品类转化率（购买 / 浏览）</div><div class="chart-body" id="c-cat-conv"></div></div>
     </div>
     <div class="grid-2" style="margin-top:32px;">
-      <div class="chart-box wide"><div class="chart-header">User Behavior Path Distribution</div><div class="chart-body" id="c-behavior-path"></div></div>
-      <div class="chart-box wide"><div class="chart-header">Purchase Frequency Distribution</div><div class="chart-body" id="c-buy-freq"></div></div>
+      <div class="chart-box wide"><div class="chart-header">用户行为路径分布</div><div class="chart-body" id="c-behavior-path"></div></div>
+      <div class="chart-box wide"><div class="chart-header">购买频次分布</div><div class="chart-body" id="c-buy-freq"></div></div>
     </div>
   </section>
 
-  <!-- ==================== 05: Strategy ==================== -->
+  <!-- ==================== 05：策略建议 ==================== -->
   <section class="section">
-    <h2 class="section-title">05 Strategy Recommendations</h2>
-    <p class="section-subtitle">Actionable strategies by segment and business lever</p>
+    <h2 class="section-title">05 运营策略建议</h2>
+    <p class="section-subtitle">基于 8 类分层和漏斗分析，针对不同用户群体和业务杠杆的可执行方案</p>
     <div class="strategy-grid">
-      <div class="strategy-card"><h4>Champions (33.1%) — 维护与增值</h4><ul><li>33,073 users, avg value 198, buy rate 78%, contributing 40% of all purchases</li><li>Build VIP tier: exclusive early access, priority support, loyalty points</li><li>Cross-sell complementary categories based on purchase history</li><li>Invite to beta test new features / products</li></ul></div>
-      <div class="strategy-card"><h4>At Risk (23.0%) — 最高ROI召回</h4><ul><li>22,996 users, avg value 200, buy rate 78% — HIGH value but RECENTLY INACTIVE</li><li>They account for 27.7% of total purchases — losing them is catastrophic</li><li>Tactic: time-limited coupons, "we miss you" push, flash sale preview</li><li>Analyze last-viewed categories for personalized re-engagement</li></ul></div>
-      <div class="strategy-card"><h4>New / Potential (22.3%) — 激活首单</h4><ul><li>22,270 users, avg value only 45, buy rate 53% — recent but low engagement</li><li>Goal: first-purchase conversion → 10% off first order, free shipping</li><li>Category-guided onboarding: show top categories to accelerate discovery</li><li>Each 1% buy rate increase here = +223 new purchasers</li></ul></div>
-      <div class="strategy-card"><h4>Lost / Dormant (13.8%) — 低成本触达</h4><ul><li>13,800 users, lowest value (45), buy rate 54%, R↓ F↓ M↓ across the board</li><li>Do NOT invest heavily — batch EDM, platform-level promo push only</li><li>Monitor if they return organically; if not, accept churn</li></ul></div>
-      <div class="strategy-card"><h4>Potential Loyalists (2.3%) — 高潜转化</h4><ul><li>2,340 users, buy rate 98% but low frequency (F↓), recent (R↑) and high value (M↑)</li><li>They buy decisively but browse rarely — likely know exactly what they want</li><li>Strategy: curated collections, premium product recs, wishlist discounts</li></ul></div>
-      <div class="strategy-card"><h4>Cart Optimization — All Segments</h4><ul><li>Cart users convert at 71.6% — but 24.6% of users NEVER use cart</li><li>Every 1% cart adoption increase ≈ measurable revenue uplift</li><li>Add one-click "Add to Cart" from search results and category pages</li><li>Cart abandonment push: "Your cart has X items — complete order now"</li></ul></div>
+      <div class="strategy-card"><h4>重要价值用户（33.1%）— 维护与增值</h4><ul><li>33,073 人，平均价值分 198，购买率 78%，贡献 40% 的全部购买量</li><li>建立 VIP 体系：专属早享通道、优先客服、积分翻倍</li><li>基于购买历史的跨品类交叉推荐</li><li>邀请参与新品内测，提升归属感与粘性</li></ul></div>
+      <div class="strategy-card"><h4>重要保持用户（23.0%）— 最高 ROI 召回</h4><ul><li>22,996 人，平均价值分 200，购买率 78% — 高价值但近期沉默</li><li>贡献了 27.7% 的总购买量，流失将造成巨大损失</li><li>策略：限时大额优惠券、「好久不见」Push 推送、大促预热专场</li><li>分析其最后浏览品类，做个性化精准召回</li></ul></div>
+      <div class="strategy-card"><h4>一般发展用户（22.3%）— 激活首单</h4><ul><li>22,270 人，平均价值分仅 45，购买率 53% — 近期活跃但低参与度</li><li>目标：提升首购转化 → 首单 9 折、包邮、新人专享价</li><li>品类引导式新手任务，加速兴趣发现</li><li>每提升 1% 购买率 = +223 位新购买用户</li></ul></div>
+      <div class="strategy-card"><h4>一般挽留用户（13.8%）— 低成本触达</h4><ul><li>13,800 人，价值分最低（45），购买率 54%，R↓ F↓ M↓ 全维度低迷</li><li>不要投入大量资源 — 仅做批量 EDM、平台级大促推送</li><li>监测是否自然回流；若无反应，接受流失</li></ul></div>
+      <div class="strategy-card"><h4>重要发展用户（2.3%）— 高潜转化</h4><ul><li>2,340 人，购买率 98% 但频次低（F↓），近期活跃（R↑）且高价值（M↑）</li><li>决策果断、浏览少 — 很可能清楚自己要什么</li><li>策略：精选合集推荐、高端商品推送、愿望清单折扣</li></ul></div>
+      <div class="strategy-card"><h4>购物车优化 — 全量拉通</h4><ul><li>加购用户购买率达到 71.6% — 但 24.6% 的用户从未使用购物车</li><li>每提升 1% 购物车覆盖率 = 可直接测算的收入增长</li><li>在搜索结果和品类页添加「一键加购」入口</li><li>购物车放弃挽回：Push「您的购物车有 X 件商品，立即结算」</li></ul></div>
     </div>
     <div class="conclusion-box" style="margin-top:32px;">
-      <h3>Executive Summary — 3 Actions Today</h3>
-      <div class="insight-item"><strong>1. Rescue At-Risk Users (23.0%, 27.7% of purchases).</strong> Deploy personalized re-engagement — coupons, push notifications, flash sale previews. This is the highest-ROI intervention available.</div>
-      <div class="insight-item"><strong>2. Close the Cart Gap.</strong> 24.6% of users never add to cart. Cart users convert at 71.6%. Redesign UX to make cart the default CTA. Every 1% cart adoption gain = direct revenue lift.</div>
-      <div class="insight-item"><strong>3. Activate New Users (22.3%).</strong> 22,270 recent users with low engagement. A structured onboarding flow with first-purchase incentive can move them into Champions or Potential Loyalists.</div>
+      <h3>核心结论 — 今天就可以落地的三件事</h3>
+      <div class="insight-item"><strong>1. 抢救重要保持用户（23.0%，贡献 27.7% 购买量）。</strong> 部署个性化召回手段 — 限时优惠券、Push 推送、大促预告。这是全盘 ROI 最高的干预措施。</div>
+      <div class="insight-item"><strong>2. 补齐购物车缺口。</strong> 24.6% 的用户从不加购。加购用户转化率 71.6%。重新设计 UX，把加购设为首选 CTA。每 1% 加购覆盖率提升 = 直接收入增长。</div>
+      <div class="insight-item"><strong>3. 激活新用户（22.3%）。</strong> 22,270 位近期活跃但低参与度的用户。结构化的新手引导流程 + 首单激励，可批量转化为重要价值用户。</div>
     </div>
   </section>
 </div>
 
 <footer>
-  <p>Data: UserBehavior.csv (10,217,948 records, 99,999 users) | Period: 2017-11-20 ~ 2017-12-06 | Tools: Python + ECharts 5.5 | Date: 2026-07-07</p>
-  <p style="margin-top:4px;">Style: Swiss / NZZ Minimal — Ctrl/Cmd + P to export PDF</p>
+  <p>数据来源：UserBehavior.csv（10,217,948 条记录，99,999 用户）| 分析周期：2017-11-20 ~ 2017-12-06 | 工具：Python + ECharts 5.5 | 报告日期：2026-07-07</p>
+  <p style="margin-top:4px;">风格：Swiss / NZZ 极简 — Ctrl/Cmd + P 导出 PDF</p>
 </footer>
 
 <script>
 // ===== Data =====
-const COLORS = ['#000000','#444444','#999999','#FF0000','#CCCCCC'];
 const dailyTrend = [{"date":"2017-11-20","total":2,"pv":2,"fav":0,"cart":0,"buy":0},{"date":"2017-11-21","total":86,"pv":86,"fav":0,"cart":0,"buy":0},{"date":"2017-11-22","total":189,"pv":189,"fav":0,"cart":0,"buy":0},{"date":"2017-11-23","total":592,"pv":592,"fav":0,"cart":0,"buy":0},{"date":"2017-11-24","total":124609,"pv":112645,"fav":3868,"cart":6458,"buy":1638},{"date":"2017-11-25","total":1068220,"pv":958712,"fav":31123,"cart":58277,"buy":20108},{"date":"2017-11-26","total":1075714,"pv":962445,"fav":31677,"cart":60086,"buy":21506},{"date":"2017-11-27","total":1021513,"pv":913642,"fav":30176,"cart":55811,"buy":21884},{"date":"2017-11-28","total":1005724,"pv":899815,"fav":29550,"cart":54979,"buy":21380},{"date":"2017-11-29","total":1047647,"pv":937191,"fav":31002,"cart":57159,"buy":22295},{"date":"2017-11-30","total":1068711,"pv":956183,"fav":30898,"cart":59354,"buy":22276},{"date":"2017-12-01","total":1148053,"pv":1027579,"fav":31620,"cart":67100,"buy":21754},{"date":"2017-12-02","total":1430156,"pv":1278530,"fav":35734,"cart":89331,"buy":26561},{"date":"2017-12-03","total":1226713,"pv":1097896,"fav":30206,"cart":74713,"buy":23898},{"date":"2017-12-04","total":189,"pv":189,"fav":0,"cart":0,"buy":0},{"date":"2017-12-05","total":30,"pv":30,"fav":0,"cart":0,"buy":0}];
 const hourlyTrend = [{"hour":0,"total":197222,"pv":175772,"fav":6643,"cart":11374,"buy":3433},{"hour":1,"total":143354,"pv":127353,"fav":4882,"cart":8392,"buy":2727},{"hour":2,"total":113385,"pv":100306,"fav":3987,"cart":6798,"buy":2294},{"hour":3,"total":89639,"pv":79182,"fav":3193,"cart":5424,"buy":1840},{"hour":4,"total":76851,"pv":67657,"fav":2814,"cart":4789,"buy":1591},{"hour":5,"total":79959,"pv":70413,"fav":2913,"cart":4985,"buy":1648},{"hour":6,"total":107069,"pv":94670,"fav":3772,"cart":6463,"buy":2164},{"hour":7,"total":193141,"pv":171865,"fav":6536,"cart":11051,"buy":3689},{"hour":8,"total":391025,"pv":350218,"fav":13310,"cart":21411,"buy":6086},{"hour":9,"total":559560,"pv":501461,"fav":18464,"cart":30914,"buy":8721},{"hour":10,"total":591523,"pv":529235,"fav":19793,"cart":33327,"buy":9168},{"hour":11,"total":618123,"pv":553088,"fav":20418,"cart":34977,"buy":9640},{"hour":12,"total":745820,"pv":667430,"fav":24731,"cart":41907,"buy":11752},{"hour":13,"total":856058,"pv":766322,"fav":28196,"cart":48130,"buy":13410},{"hour":14,"total":843848,"pv":755184,"fav":28120,"cart":47542,"buy":13002},{"hour":15,"total":641220,"pv":573596,"fav":21454,"cart":36386,"buy":9784},{"hour":16,"total":447577,"pv":400102,"fav":15218,"cart":25606,"buy":6651},{"hour":17,"total":396383,"pv":354689,"fav":13483,"cart":22481,"buy":5730},{"hour":18,"total":418413,"pv":374425,"fav":14342,"cart":23377,"buy":6269},{"hour":19,"total":499664,"pv":447595,"fav":16987,"cart":27596,"buy":7486},{"hour":20,"total":525208,"pv":470451,"fav":17948,"cart":28927,"buy":7882},{"hour":21,"total":530417,"pv":475577,"fav":17968,"cart":29094,"buy":7778},{"hour":22,"total":471500,"pv":422468,"fav":16052,"cart":25985,"buy":6995},{"hour":23,"total":321831,"pv":288129,"fav":11051,"cart":17718,"buy":4933}];
-const weekdayTrend = [{"weekday":0,"name":"Monday","total":1727757,"pv":1545683,"fav":50851,"cart":96472,"buy":34751},{"weekday":1,"name":"Tuesday","total":1771441,"pv":1584695,"fav":51733,"cart":99607,"buy":35406},{"weekday":2,"name":"Wednesday","total":1737861,"pv":1554976,"fav":51455,"cart":97291,"buy":34139},{"weekday":3,"name":"Thursday","total":1702225,"pv":1523543,"fav":50056,"cart":95173,"buy":33453},{"weekday":4,"name":"Friday","total":1698937,"pv":1520568,"fav":49811,"cart":95285,"buy":33273},{"weekday":5,"name":"Saturday","total":1204350,"pv":1079173,"fav":34236,"cart":67602,"buy":23339},{"weekday":6,"name":"Sunday","total":375377,"pv":336888,"fav":10188,"cart":19362,"buy":8939}];
+const weekdayTrend = [{"weekday":0,"name":"周一","total":1727757,"pv":1545683,"fav":50851,"cart":96472,"buy":34751},{"weekday":1,"name":"周二","total":1771441,"pv":1584695,"fav":51733,"cart":99607,"buy":35406},{"weekday":2,"name":"周三","total":1737861,"pv":1554976,"fav":51455,"cart":97291,"buy":34139},{"weekday":3,"name":"周四","total":1702225,"pv":1523543,"fav":50056,"cart":95173,"buy":33453},{"weekday":4,"name":"周五","total":1698937,"pv":1520568,"fav":49811,"cart":95285,"buy":33273},{"weekday":5,"name":"周六","total":1204350,"pv":1079173,"fav":34236,"cart":67602,"buy":23339},{"weekday":6,"name":"周日","total":375377,"pv":336888,"fav":10188,"cart":19362,"buy":8939}];
 const topCats = [{"category_id":4756105,"total_actions":537494,"pv":518593,"buy":3183,"conversion":0.61},{"category_id":4145813,"total_actions":367486,"pv":354681,"buy":3614,"conversion":1.02},{"category_id":2355072,"total_actions":347287,"pv":319754,"buy":1245,"conversion":0.39},{"category_id":3607361,"total_actions":321873,"pv":314521,"buy":1346,"conversion":0.43},{"category_id":982926,"total_actions":321255,"pv":310535,"buy":2693,"conversion":0.87},{"category_id":2520377,"total_actions":310543,"pv":277409,"buy":3928,"conversion":1.42},{"category_id":3002561,"total_actions":281242,"pv":275712,"buy":962,"conversion":0.35},{"category_id":2735466,"total_actions":249136,"pv":225112,"buy":3881,"conversion":1.72},{"category_id":1080785,"total_actions":239267,"pv":230732,"buy":1705,"conversion":0.74},{"category_id":4801426,"total_actions":198898,"pv":195423,"buy":573,"conversion":0.29},{"category_id":3232195,"total_actions":166124,"pv":162094,"buy":706,"conversion":0.44},{"category_id":132309,"total_actions":162173,"pv":158243,"buy":601,"conversion":0.38},{"category_id":2465336,"total_actions":151308,"pv":143996,"buy":2150,"conversion":1.49},{"category_id":705350,"total_actions":137957,"pv":133943,"buy":861,"conversion":0.64},{"category_id":2842149,"total_actions":127144,"pv":123049,"buy":593,"conversion":0.48},{"category_id":723841,"total_actions":123386,"pv":120684,"buy":560,"conversion":0.46},{"category_id":149192,"total_actions":115472,"pv":103282,"buy":2129,"conversion":2.06},{"category_id":1542630,"total_actions":107017,"pv":104704,"buy":465,"conversion":0.44},{"category_id":4356769,"total_actions":108042,"pv":105911,"buy":446,"conversion":0.42},{"category_id":2520771,"total_actions":99731,"pv":88472,"buy":1518,"conversion":1.72}];
 
-// 8-Class segments
 const segments = [
   {name:'重要价值用户',en:'Champions',users:33073,pct:33.1,value:198,buy_rate:78,buy_share:40.0,r:'⬆',f:'⬆',m:'⬆'},
   {name:'重要发展用户',en:'Potential Loyalists',users:2340,pct:2.3,value:103,buy_rate:98,buy_share:5.7,r:'⬆',f:'⬇',m:'⬆'},
@@ -266,53 +236,53 @@ const segments = [
 
 // ===== Init =====
 function init(id) { return echarts.init(document.getElementById(id)); }
-const base = { backgroundColor:'transparent', toolbox:{feature:{saveAsImage:{show:true,title:'Save'}}} };
+var base = { backgroundColor:'transparent', toolbox:{feature:{saveAsImage:{show:true,title:'保存为图片'}}} };
 
-// 1. Daily stack
-const dates = dailyTrend.filter(d=>d.total>100).map(d=>d.date.substring(5));
-init('c-daily-stack').setOption({...base,tooltip:{trigger:'axis'},legend:{data:['PV','Fav','Cart','Buy'],bottom:0},grid:{left:'6%',right:'4%',top:'8%',bottom:'12%'},xAxis:{type:'category',data:dates,axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:11}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'PV',type:'bar',stack:'t',data:dailyTrend.filter(d=>d.total>100).map(d=>d.pv),itemStyle:{color:'#CCC'}},{name:'Fav',type:'bar',stack:'t',data:dailyTrend.filter(d=>d.total>100).map(d=>d.fav),itemStyle:{color:'#FF0000'}},{name:'Cart',type:'bar',stack:'t',data:dailyTrend.filter(d=>d.total>100).map(d=>d.cart),itemStyle:{color:'#666'}},{name:'Buy',type:'bar',stack:'t',data:dailyTrend.filter(d=>d.total>100).map(d=>d.buy),itemStyle:{color:'#000'}}]});
+// 1. 每日堆叠
+var dates = dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.date.substring(5);});
+init('c-daily-stack').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},legend:{data:['浏览','收藏','加购','购买'],bottom:0},grid:{left:'6%',right:'4%',top:'8%',bottom:'12%'},xAxis:{type:'category',data:dates,axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:11}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'浏览',type:'bar',stack:'t',data:dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.pv;}),itemStyle:{color:'#CCC'}},{name:'收藏',type:'bar',stack:'t',data:dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.fav;}),itemStyle:{color:'#FF0000'}},{name:'加购',type:'bar',stack:'t',data:dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.cart;}),itemStyle:{color:'#666'}},{name:'购买',type:'bar',stack:'t',data:dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.buy;}),itemStyle:{color:'#000'}}]}));
 
-// 2. Daily PV vs Buy
-init('c-daily-pv-buy').setOption({...base,tooltip:{trigger:'axis'},legend:{data:['PV','Buy'],bottom:0},grid:{left:'8%',right:'4%',top:'8%',bottom:'12%'},xAxis:{type:'category',data:dates,axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:11}},yAxis:[{type:'value',name:'PV',splitLine:{lineStyle:{color:'#EEE'}}},{type:'value',name:'Buy'}],series:[{name:'PV',type:'line',data:dailyTrend.filter(d=>d.total>100).map(d=>d.pv),lineStyle:{color:'#CCC',width:2},symbol:'none',smooth:true},{name:'Buy',type:'line',yAxisIndex:1,data:dailyTrend.filter(d=>d.total>100).map(d=>d.buy),lineStyle:{color:'#000',width:3},symbol:'circle',symbolSize:6}]});
+// 2. 每日PV vs 购买
+init('c-daily-pv-buy').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},legend:{data:['浏览','购买'],bottom:0},grid:{left:'8%',right:'4%',top:'8%',bottom:'12%'},xAxis:{type:'category',data:dates,axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:11}},yAxis:[{type:'value',name:'浏览',splitLine:{lineStyle:{color:'#EEE'}}},{type:'value',name:'购买'}],series:[{name:'浏览',type:'line',data:dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.pv;}),lineStyle:{color:'#CCC',width:2},symbol:'none',smooth:true},{name:'购买',type:'line',yAxisIndex:1,data:dailyTrend.filter(function(d){return d.total>100;}).map(function(d){return d.buy;}),lineStyle:{color:'#000',width:3},symbol:'circle',symbolSize:6}]}));
 
-// 3. Hourly
-init('c-hourly').setOption({...base,tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:hourlyTrend.map(h=>h.hour+':00'),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'Total',type:'bar',data:hourlyTrend.map(h=>h.total),itemStyle:{color:'#000'},barWidth:'70%'}]});
+// 3. 每小时
+init('c-hourly').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:hourlyTrend.map(function(h){return h.hour+':00';}),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'总计',type:'bar',data:hourlyTrend.map(function(h){return h.total;}),itemStyle:{color:'#000'},barWidth:'70%'}]}));
 
-// 4. Weekday
-init('c-weekday').setOption({...base,tooltip:{trigger:'axis'},legend:{data:['PV','Buy'],bottom:0},grid:{left:'6%',right:'4%',top:'6%',bottom:'12%'},xAxis:{type:'category',data:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],axisLine:{lineStyle:{color:'#000'}}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'PV',type:'bar',data:weekdayTrend.map(w=>w.pv),itemStyle:{color:'#999'},barGap:'20%'},{name:'Buy',type:'bar',data:weekdayTrend.map(w=>w.buy),itemStyle:{color:'#000'}}]});
+// 4. 星期分布
+init('c-weekday').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},legend:{data:['浏览','购买'],bottom:0},grid:{left:'6%',right:'4%',top:'6%',bottom:'12%'},xAxis:{type:'category',data:['周一','周二','周三','周四','周五','周六','周日'],axisLine:{lineStyle:{color:'#000'}}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'浏览',type:'bar',data:weekdayTrend.map(function(w){return w.pv;}),itemStyle:{color:'#999'},barGap:'20%'},{name:'购买',type:'bar',data:weekdayTrend.map(function(w){return w.buy;}),itemStyle:{color:'#000'}}]}));
 
-// 5. Daily CVR
-const dailyConv = dailyTrend.filter(d=>d.pv>1000).map(d=>({date:d.date.substring(5),rate:parseFloat((d.buy/d.pv*100).toFixed(3))}));
-init('c-daily-cv').setOption({...base,tooltip:{trigger:'axis',formatter:'{b}<br/>CVR: {c}%'},grid:{left:'8%',right:'4%',top:'6%',bottom:'10%'},xAxis:{type:'category',data:dailyConv.map(d=>d.date),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45}},yAxis:{type:'value',name:'Buy/PV %',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'CVR',type:'line',data:dailyConv.map(d=>d.rate),lineStyle:{color:'#FF0000',width:3},symbol:'circle',symbolSize:8,areaStyle:{color:'rgba(255,0,0,0.08)'}}]});
+// 5. 每日转化率
+var dailyConv = dailyTrend.filter(function(d){return d.pv>1000;}).map(function(d){return {date:d.date.substring(5),rate:parseFloat((d.buy/d.pv*100).toFixed(3))};});
+init('c-daily-cv').setOption(Object.assign({},base,{tooltip:{trigger:'axis',formatter:'{b}<br/>转化率: {c}%'},grid:{left:'8%',right:'4%',top:'6%',bottom:'10%'},xAxis:{type:'category',data:dailyConv.map(function(d){return d.date;}),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45}},yAxis:{type:'value',name:'购买/浏览 %',axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'转化率',type:'line',data:dailyConv.map(function(d){return d.rate;}),lineStyle:{color:'#FF0000',width:3},symbol:'circle',symbolSize:8,areaStyle:{color:'rgba(255,0,0,0.08)'}}]}));
 
-// 6. User activity
-const actData = [{s:'1',c:5},{s:'2-5',c:1424},{s:'6-20',c:10567},{s:'21-50',c:21408},{s:'51-100',c:24436},{s:'101-500',c:35855},{s:'500+',c:6304}];
-init('c-user-activity').setOption({...base,tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:actData.map(d=>d.s),axisLine:{lineStyle:{color:'#000'}},name:'Actions/User'},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'Users',type:'bar',data:actData.map(d=>d.c),itemStyle:{color:'#000'}}]});
+// 6. 用户活跃度
+var actData = [{s:'1次',c:5},{s:'2-5次',c:1424},{s:'6-20次',c:10567},{s:'21-50次',c:21408},{s:'51-100次',c:24436},{s:'101-500次',c:35855},{s:'500次+',c:6304}];
+init('c-user-activity').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:actData.map(function(d){return d.s;}),axisLine:{lineStyle:{color:'#000'}},name:'人均行为数'},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'用户数',type:'bar',data:actData.map(function(d){return d.c;}),itemStyle:{color:'#000'}}]}));
 
-// 7. User Funnel
-init('c-funnel-users').setOption({...base,tooltip:{trigger:'item'},series:[{type:'funnel',left:'15%',right:'15%',top:'10%',bottom:'10%',minSize:'30%',sort:'descending',gap:3,label:{show:true,position:'inside',formatter:'{b}\n{c} users',fontSize:13,fontWeight:'bold'},labelLine:{show:false},data:[{value:99589,name:'Browse(PV)',itemStyle:{color:'#E5E5E5'}},{value:75401,name:'Cart',itemStyle:{color:'#666666'}},{value:67922,name:'Purchase(Buy)',itemStyle:{color:'#000000'}},{value:39974,name:'Favorite',itemStyle:{color:'#FF0000'}}]}]});
+// 7. 用户级漏斗
+init('c-funnel-users').setOption(Object.assign({},base,{tooltip:{trigger:'item'},series:[{type:'funnel',left:'15%',right:'15%',top:'10%',bottom:'10%',minSize:'30%',sort:'descending',gap:3,label:{show:true,position:'inside',formatter:'{b}\n{c} 人',fontSize:13,fontWeight:'bold'},labelLine:{show:false},data:[{value:99589,name:'浏览',itemStyle:{color:'#E5E5E5'}},{value:75401,name:'加购',itemStyle:{color:'#666666'}},{value:67922,name:'购买',itemStyle:{color:'#000000'}},{value:39974,name:'收藏',itemStyle:{color:'#FF0000'}}]}]}));
 
-// 8. Action Funnel
-init('c-funnel-actions').setOption({...base,tooltip:{trigger:'item'},series:[{type:'funnel',left:'15%',right:'15%',top:'10%',bottom:'10%',minSize:'2%',sort:'descending',gap:2,label:{show:true,position:'inside',formatter:'{b}\n{c}',fontSize:12,fontWeight:'bold'},labelLine:{show:false},data:[{value:9145526,name:'Browse(PV)',itemStyle:{color:'#E5E5E5'}},{value:570792,name:'Cart',itemStyle:{color:'#666666'}},{value:298330,name:'Favorite',itemStyle:{color:'#FF0000'}},{value:203300,name:'Purchase(Buy)',itemStyle:{color:'#000000'}}]}]});
+// 8. 行为级漏斗
+init('c-funnel-actions').setOption(Object.assign({},base,{tooltip:{trigger:'item'},series:[{type:'funnel',left:'15%',right:'15%',top:'10%',bottom:'10%',minSize:'2%',sort:'descending',gap:2,label:{show:true,position:'inside',formatter:'{b}\n{c} 次',fontSize:12,fontWeight:'bold'},labelLine:{show:false},data:[{value:9145526,name:'浏览',itemStyle:{color:'#E5E5E5'}},{value:570792,name:'加购',itemStyle:{color:'#666666'}},{value:298330,name:'收藏',itemStyle:{color:'#FF0000'}},{value:203300,name:'购买',itemStyle:{color:'#000000'}}]}]}));
 
-// 9. Segment treemap
-init('c-segments').setOption({...base,tooltip:{formatter:'{b}: {c} users ({d}%)'},series:[{type:'treemap',data:segments.map(s=>({name:s.name+' ('+s.en+')',value:s.users})),label:{show:true,formatter:'{b}\n{c} users',fontSize:11},itemStyle:{gapWidth:2},roam:false}]});
+// 9. 分层矩形树图
+init('c-segments').setOption(Object.assign({},base,{tooltip:{formatter:'{b}: {c} 人 ({d}%)'},series:[{type:'treemap',data:segments.map(function(s){return {name:s.name+'（'+s.en+'）',value:s.users};}),label:{show:true,formatter:'{b}\n{c} 人',fontSize:11},itemStyle:{gapWidth:2},roam:false}]}));
 
-// 10. Segment bubble
-init('c-segment-profile').setOption({...base,tooltip:{formatter:function(p){return p.data[3]+'\nValue: '+p.data[0]+'\nBuy Rate: '+p.data[1]+'%\nUsers: '+p.data[2];}},grid:{left:'12%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'value',name:'Avg Value Score',nameLocation:'center',nameGap:30,splitLine:{lineStyle:{color:'#EEE'}}},yAxis:{type:'value',name:'Buy Rate %',nameLocation:'center',nameGap:40,splitLine:{lineStyle:{color:'#EEE'}}},series:[{type:'scatter',data:segments.map(s=>[s.value,s.buy_rate,s.users,s.name]),symbolSize:function(d){return Math.sqrt(d[2])*1.5;},label:{show:true,formatter:function(p){return p.data[3];},fontSize:10,position:'top'},itemStyle:{color:'#000',opacity:0.8}}]});
+// 10. 分层气泡图
+init('c-segment-profile').setOption(Object.assign({},base,{tooltip:{formatter:function(p){return p.data[3]+'<br/>价值分: '+p.data[0]+'<br/>购买率: '+p.data[1]+'%<br/>用户数: '+p.data[2];}},grid:{left:'12%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'value',name:'平均价值分',nameLocation:'center',nameGap:30,splitLine:{lineStyle:{color:'#EEE'}}},yAxis:{type:'value',name:'购买率 %',nameLocation:'center',nameGap:40,splitLine:{lineStyle:{color:'#EEE'}}},series:[{type:'scatter',data:segments.map(function(s){return [s.value,s.buy_rate,s.users,s.name];}),symbolSize:function(d){return Math.sqrt(d[2])*1.5;},label:{show:true,formatter:function(p){return p.data[3];},fontSize:10,position:'top'},itemStyle:{color:'#000',opacity:0.8}}]}));
 
-// 11. Categories
-init('c-cats').setOption({...base,tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:topCats.map(c=>'Cat '+String(c.category_id).substring(0,4)),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:10}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'PV',type:'bar',data:topCats.map(c=>c.pv),itemStyle:{color:'#CCC'},stack:'x'},{name:'Buy',type:'bar',data:topCats.map(c=>c.buy),itemStyle:{color:'#000'},stack:'x'}]});
+// 11. 品类
+init('c-cats').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:topCats.map(function(c){return '品类 '+String(c.category_id).substring(0,4);}),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:10}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'浏览',type:'bar',data:topCats.map(function(c){return c.pv;}),itemStyle:{color:'#CCC'},stack:'x'},{name:'购买',type:'bar',data:topCats.map(function(c){return c.buy;}),itemStyle:{color:'#000'},stack:'x'}]}));
 
-// 12. Category conv
-init('c-cat-conv').setOption({...base,tooltip:{trigger:'axis',formatter:'{b}<br/>CVR: {c}%'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:topCats.map(c=>'Cat '+String(c.category_id).substring(0,4)),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:10}},yAxis:{type:'value',name:'Buy/PV %',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'CVR',type:'bar',data:topCats.map(c=>c.conversion),itemStyle:{color:function(p){return p.value>1.5?'#FF0000':p.value>0.8?'#000':'#CCC';}}}]});
+// 12. 品类转化率
+init('c-cat-conv').setOption(Object.assign({},base,{tooltip:{trigger:'axis',formatter:'{b}<br/>转化率: {c}%'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:topCats.map(function(c){return '品类 '+String(c.category_id).substring(0,4);}),axisLine:{lineStyle:{color:'#000'}},axisLabel:{rotate:45,fontSize:10}},yAxis:{type:'value',name:'购买/浏览 %',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'转化率',type:'bar',data:topCats.map(function(c){return c.conversion;}),itemStyle:{color:function(p){return p.value>1.5?'#FF0000':p.value>0.8?'#000':'#CCC';}}}]}));
 
-// 13. Behavior path pie
-init('c-behavior-path').setOption({...base,tooltip:{trigger:'item'},series:[{type:'pie',radius:['35%','65%'],label:{formatter:'{b}\n{c} ({d}%)',fontSize:11},data:[{value:5743,name:'PV Only',itemStyle:{color:'#E5E5E5'}},{value:6646,name:'PV+Buy(no Cart/Fav)',itemStyle:{color:'#999'}},{value:20906,name:'Full Funnel',itemStyle:{color:'#000'}},{value:32077,name:'No Purchase',itemStyle:{color:'#FF0000'}}]}]});
+// 13. 行为路径饼图
+init('c-behavior-path').setOption(Object.assign({},base,{tooltip:{trigger:'item'},series:[{type:'pie',radius:['35%','65%'],label:{formatter:'{b}\n{c} 人（{d}%）',fontSize:11},data:[{value:5743,name:'仅浏览',itemStyle:{color:'#E5E5E5'}},{value:6646,name:'浏览+购买（无加购/收藏）',itemStyle:{color:'#999'}},{value:20906,name:'完整漏斗',itemStyle:{color:'#000'}},{value:32077,name:'无购买',itemStyle:{color:'#FF0000'}}]}]}));
 
-// 14. Buy frequency
-const bf=[{s:'1次',c:15823},{s:'2次',c:10337},{s:'3-5次',c:10392},{s:'6-10次',c:6753},{s:'11-20次',c:1322},{s:'20次+',c:181}];
-init('c-buy-freq').setOption({...base,tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:bf.map(d=>d.s),axisLine:{lineStyle:{color:'#000'}}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'Users',type:'bar',data:bf.map(d=>d.c),itemStyle:{color:'#000'}}]});
+// 14. 购买频次
+var bf=[{s:'1次',c:15823},{s:'2次',c:10337},{s:'3-5次',c:10392},{s:'6-10次',c:6753},{s:'11-20次',c:1322},{s:'20次+',c:181}];
+init('c-buy-freq').setOption(Object.assign({},base,{tooltip:{trigger:'axis'},grid:{left:'6%',right:'4%',top:'6%',bottom:'8%'},xAxis:{type:'category',data:bf.map(function(d){return d.s;}),axisLine:{lineStyle:{color:'#000'}}},yAxis:{type:'value',splitLine:{lineStyle:{color:'#EEE'}}},series:[{name:'用户数',type:'bar',data:bf.map(function(d){return d.c;}),itemStyle:{color:'#000'}}]}));
 </script>
 </body>
 </html>
